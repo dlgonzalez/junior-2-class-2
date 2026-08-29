@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unit 5 – Favourite Fashions | Colombo Americano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #fdf2f8; }
+        h1, h2, h3, h4 { font-family: 'Fredoka One', cursive; font-weight: normal; }
+        .teacher-note { border-left: 6px solid #ec4899; background: #fce7f3; padding: 12px 18px; border-radius: 0 12px 12px 0; margin-bottom: 20px; font-style: italic; color: #9d174d; font-weight: 600; }
+        .flip-card { perspective: 600px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; padding-bottom: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; top: 0; left: 0; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: bold; font-size: 1.1rem; padding: 8px; text-align: center; }
+        .flip-card-front { background: #fce7f3; border: 3px solid #ec4899; color: #9d174d; }
+        .flip-card-back { transform: rotateY(180deg); background: #ec4899; color: white; border: 3px solid #9d174d; }
+        .reveal-answer { cursor: pointer; transition: 0.2s; }
+        .reveal-answer:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .quiz-card { transition: 0.3s; cursor: pointer; }
+        .quiz-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px -5px rgba(0,0,0,0.2); }
+        .grammar-match { cursor: pointer; transition: 0.2s; }
+        .grammar-match.selected { background: #c7d2fe !important; border-color: #4f46e5 !important; }
+        .grammar-match.matched { background: #86efac !important; border-color: #22c55e !important; }
+        .runway-box { background: linear-gradient(145deg, #fdf2f8, #fce7f3); border-radius: 24px; padding: 20px; }
+        .celeb-emoji { font-size: 5rem; line-height: 1; }
+        .points-badge { background: #fbbf24; color: #92400e; font-weight: 800; padding: 4px 16px; border-radius: 99px; }
+    </style>
+</head>
+<body class="p-4 md:p-8 text-gray-800">
+
+    <!-- ===== HEADER: Colombo Americano Cali ===== -->
+    <header class="bg-gradient-to-r from-pink-600 to-purple-600 rounded-3xl p-6 md:p-8 text-white shadow-xl mb-8 max-w-6xl mx-auto border-b-8 border-pink-300 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+            <img src="https://www.colomboamericano.edu.co/wp-content/uploads/2024/06/Logo-Colombo-Horizontal.png" alt="Colombo Americano Cali" class="h-16 md:h-20 object-contain bg-white/10 p-2 rounded-xl backdrop-blur-sm" />
+            <div class="text-right">
+                <p class="text-sm font-bold uppercase tracking-wider text-pink-200">Face‑to‑Face • A2+</p>
+                <p class="text-2xl font-bold">2.5 hours</p>
+            </div>
+        </div>
+        <div class="mt-6 text-center md:text-left relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-white drop-shadow-lg">👗 Unit 5 – Favourite Fashions</h1>
+            <p class="text-xl font-semibold text-pink-100 mt-1">Lesson 2: Vocab + Grammar (too / not … enough)</p>
+        </div>
+        <div class="mt-6 bg-white/20 p-5 rounded-2xl backdrop-blur-sm border border-white/30 relative z-10">
+            <h3 class="text-2xl font-bold text-pink-200 mb-2">🎯 Today's Mission</h3>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-1 text-white font-semibold text-lg">
+                <li>✓ Describe clothes like a pro (12 new adjectives!)</li>
+                <li>✓ Master <strong>too</strong> and <strong>not … enough</strong></li>
+                <li>✓ Play fashion games & win points!</li>
+                <li>✓ Create your own fashion character</li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto space-y-10">
+
+        <!-- ========================================================= -->
+        <!-- 1. WARM-UP: Mystery Outfit Competition                      -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-md border-t-8 border-yellow-400 card-pop">
+            <div class="teacher-note">
+                👩‍🏫 <strong>Teacher:</strong> “Let’s wake up! We’ll play <strong>Mystery Outfit</strong> in teams. Read the description, guess the activity, and click to reveal the answer. The team with the most points wins a sticker!”
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-4xl">🏆</span>
+                <h2 class="text-3xl text-yellow-600">Warm-up: Mystery Outfit</h2>
+                <span class="ml-auto text-xl font-bold bg-yellow-100 px-4 py-1 rounded-full">Team Points: <span id="team-score">0</span></span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Mystery 1 -->
+                <div class="bg-blue-50 p-5 rounded-2xl border-2 border-blue-200">
+                    <p class="font-bold text-blue-800">🕵️ Clue 1:</p>
+                    <p class="italic text-gray-700">“I'm wearing tight trousers, a yellow jacket, and a helmet. I don't look fashionable, but I'm safe.”</p>
+                    <button onclick="revealMystery(1)" class="mt-3 bg-blue-500 text-white px-4 py-2 rounded-full hover:bg-blue-600 shadow transition">Reveal Answer 🔍</button>
+                    <p id="mystery-1" class="mt-2 font-bold text-green-600 hidden">✅ Cycling / Motorbike!</p>
+                </div>
+                <!-- Mystery 2 -->
+                <div class="bg-green-50 p-5 rounded-2xl border-2 border-green-200">
+                    <p class="font-bold text-green-800">🕵️ Clue 2:</p>
+                    <p class="italic text-gray-700">“I'm wearing a baggy jacket, baggy trousers, and a helmet. I'm going to the winter sports centre.”</p>
+                    <button onclick="revealMystery(2)" class="mt-3 bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600 shadow transition">Reveal Answer 🔍</button>
+                    <p id="mystery-2" class="mt-2 font-bold text-green-600 hidden">✅ Skiing / Snowboarding!</p>
+                </div>
+                <!-- Mystery 3 -->
+                <div class="bg-yellow-50 p-5 rounded-2xl border-2 border-yellow-200">
+                    <p class="font-bold text-yellow-800">🕵️ Clue 3:</p>
+                    <p class="italic text-gray-700">“I have striped trousers and a striped shirt. I could go to sleep. I wear them indoors at night.”</p>
+                    <button onclick="revealMystery(3)" class="mt-3 bg-yellow-500 text-white px-4 py-2 rounded-full hover:bg-yellow-600 shadow transition">Reveal Answer 🔍</button>
+                    <p id="mystery-3" class="mt-2 font-bold text-green-600 hidden">✅ Pyjamas / Sleeping!</p>
+                </div>
+                <!-- Mystery 4 -->
+                <div class="bg-purple-50 p-5 rounded-2xl border-2 border-purple-200">
+                    <p class="font-bold text-purple-800">🕵️ Clue 4:</p>
+                    <p class="italic text-gray-700">“I have plain grey trousers (a bit short!), plain white shirt and blue sweater. I wear these nearly every day.”</p>
+                    <button onclick="revealMystery(4)" class="mt-3 bg-purple-500 text-white px-4 py-2 rounded-full hover:bg-purple-600 shadow transition">Reveal Answer 🔍</button>
+                    <p id="mystery-4" class="mt-2 font-bold text-green-600 hidden">✅ School uniform!</p>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-yellow-50 p-4 rounded-xl border-2 border-yellow-300">
+                <p class="font-bold text-yellow-800">👫 Now, in pairs:</p>
+                <p class="text-gray-700">Student A: describe the clothes you wear for a sport or activity. Student B: guess! Take turns. (5 minutes)</p>
+                <p class="text-sm text-gray-500 mt-2">📘 <strong>Book ref:</strong> Lesson 1, Activity 5</p>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. VOCABULARY BOOST – FLIP CARDS                           -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-md border-t-8 border-pink-500 card-pop">
+            <div class="teacher-note">
+                👩‍🏫 <strong>Teacher:</strong> “Time to learn 12 powerful adjectives! Click each card to flip it and discover the meaning. Write the ones you don't know in your notebook.”
+            </div>
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-4xl">🃏</span>
+                <h2 class="text-3xl text-pink-600">Vocabulary Flip Cards</h2>
+            </div>
+
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+                <!-- Cards generated via JS for brevity, but we'll hardcode a few and use JS for the rest? Actually let's just write them in HTML for clarity -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">plain</div><div class="flip-card-back">sin diseño, liso</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">patterned</div><div class="flip-card-back">con estampado</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">spotted</div><div class="flip-card-back">con lunares</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">striped</div><div class="flip-card-back">a rayas</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">comfortable</div><div class="flip-card-back">cómodo</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">uncomfortable</div><div class="flip-card-back">incómodo</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">baggy</div><div class="flip-card-back">holgado / ancho</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">tight</div><div class="flip-card-back">apretado / ceñido</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">smart</div><div class="flip-card-back">elegante / formal</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">casual</div><div class="flip-card-back">informal / deportivo</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">fashionable</div><div class="flip-card-back">moderno / de moda</div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front">unfashionable</div><div class="flip-card-back">pasado de moda</div></div></div>
+            </div>
+            <p class="text-xs text-gray-400 mt-4">📘 <strong>Book ref:</strong> Lesson 1, Activity 2 (listen, check & repeat)</p>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. WOW! QUIZ – REVEAL THE ACTIVITY                         -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-md border-t-8 border-indigo-500 card-pop">
+            <div class="teacher-note">
+                👩‍🏫 <strong>Teacher:</strong> “Let's meet Lara, Ari, Ting, and Bobby. Read their posts. What are they doing? Click each card to reveal the answer!”
+            </div>
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-4xl">📱</span>
+                <h2 class="text-3xl text-indigo-600">WOW! Quiz – What are they doing?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Lara -->
+                <div class="quiz-card bg-blue-50 p-5 rounded-2xl border-2 border-blue-300">
+                    <div class="flex items-center gap-2"><span class="text-2xl">👩</span><span class="font-bold text-blue-700">Lara</span><span class="text-xs text-gray-400">7 min ago</span></div>
+                    <p class="text-gray-700 mt-1">“I'm wearing tight trousers, a yellow jacket, and a helmet. I don't look fashionable, but I'm safe.”</p>
+                    <button onclick="revealWow('wow-1')" class="mt-3 bg-indigo-500 text-white px-4 py-1 rounded-full text-sm hover:bg-indigo-600 transition">Reveal 🕵️</button>
+                    <p id="wow-1" class="mt-2 font-bold text-green-600 hidden">✅ She's cycling / riding a motorbike!</p>
+                </div>
+                <!-- Ari -->
+                <div class="quiz-card bg-green-50 p-5 rounded-2xl border-2 border-green-300">
+                    <div class="flex items-center gap-2"><span class="text-2xl">🧑</span><span class="font-bold text-green-700">Ari</span><span class="text-xs text-gray-400">5 min ago</span></div>
+                    <p class="text-gray-700 mt-1">“I'm wearing a baggy jacket, baggy trousers, and a helmet. I'm going to the winter sports centre.”</p>
+                    <button onclick="revealWow('wow-2')" class="mt-3 bg-indigo-500 text-white px-4 py-1 rounded-full text-sm hover:bg-indigo-600 transition">Reveal 🕵️</button>
+                    <p id="wow-2" class="mt-2 font-bold text-green-600 hidden">✅ He's going skiing / snowboarding!</p>
+                </div>
+                <!-- Ting -->
+                <div class="quiz-card bg-yellow-50 p-5 rounded-2xl border-2 border-yellow-300">
+                    <div class="flex items-center gap-2"><span class="text-2xl">👩</span><span class="font-bold text-yellow-700">Ting</span><span class="text-xs text-gray-400">3 hours ago</span></div>
+                    <p class="text-gray-700 mt-1">“I have striped trousers and a striped shirt. I could go to sleep. I wear them indoors at night.”</p>
+                    <button onclick="revealWow('wow-3')" class="mt-3 bg-indigo-500 text-white px-4 py-1 rounded-full text-sm hover:bg-indigo-600 transition">Reveal 🕵️</button>
+                    <p id="wow-3" class="mt-2 font-bold text-green-600 hidden">✅ She's wearing pyjamas (sleeping)!</p>
+                </div>
+                <!-- Bobby -->
+                <div class="quiz-card bg-purple-50 p-5 rounded-2xl border-2 border-purple-300">
+                    <div class="flex items-center gap-2"><span class="text-2xl">🧑</span><span class="font-bold text-purple-700">Bobby</span><span class="text-xs text-gray-400">1 hour ago</span></div>
+                    <p class="text-gray-700 mt-1">“I have plain grey trousers (a bit short!), plain white shirt and blue sweater. I wear these nearly every day.”</p>
+                    <button onclick="revealWow('wow-4')" class="mt-3 bg-indigo-500 text-white px-4 py-1 rounded-full text-sm hover:bg-indigo-600 transition">Reveal 🕵️</button>
+                    <p id="wow-4" class="mt-2 font-bold text-green-600 hidden">✅ He's wearing his school uniform!</p>
+                </div>
+            </div>
+            <p class="text-xs text-gray-400 mt-4">📘 <strong>Book ref:</strong> Lesson 1, Activity 3</p>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. ZAC & KATE – Teacher's Book Extension (Gamified)       -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-md border-t-8 border-teal-500 card-pop">
+            <div class="teacher-note">
+                👩‍🏫 <strong>Teacher:</strong> “Now let's meet Zac and Kate! They have very different styles. Click the blanks to fill the missing words. Then, we'll draw them!”
+            </div>
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-4xl">🎨</span>
+                <h2 class="text-3xl text-teal-600">Zac & Kate – Style Detectives</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Zac -->
+                <div class="bg-blue-50 p-5 rounded-2xl border-2 border-blue-300">
+                    <h3 class="font-bold text-blue-700 text-xl">👔 Zac</h3>
+                    <p class="text-gray-700 mt-2">Zac's clothes are always modern and <span class="font-bold text-pink-600">fashionable</span>. Today he's wearing his <span class="font-bold text-pink-600">jeans</span>. They're <span class="font-bold text-pink-600">black</span>. He's also wearing a <button onclick="fillBlank('zac1')" class="bg-gray-200 px-2 py-1 rounded hover:bg-blue-200 transition font-bold text-pink-600">___</button> shirt. Zac's clothes look very <button onclick="fillBlank('zac2')" class="bg-gray-200 px-2 py-1 rounded hover:bg-blue-200 transition font-bold text-pink-600">___</button>, but he doesn't like them. He can't relax because they're so <button onclick="fillBlank('zac3')" class="bg-gray-200 px-2 py-1 rounded hover:bg-blue-200 transition font-bold text-pink-600">___</button>!</p>
+                    <div id="zac-answers" class="hidden mt-2 text-sm font-bold text-green-600">✅ Answers: striped, smart, tight</div>
+                    <button onclick="document.getElementById('zac-answers').classList.toggle('hidden')" class="mt-3 bg-teal-500 text-white px-4 py-1 rounded-full text-sm hover:bg-teal-600 transition">Check Answers ✅</button>
+                </div>
+                <!-- Kate -->
+                <div class="bg-pink-50 p-5 rounded-2xl border-2 border-pink-300">
+                    <h3 class="font-bold text-pink-700 text-xl">👩 Kate</h3>
+                    <p class="text-gray-700 mt-2">Kate isn't into fashion. She prefers <button onclick="fillBlank('kate1')" class="bg-gray-200 px-2 py-1 rounded hover:bg-pink-200 transition font-bold text-pink-600">___</button> clothes. Her <button onclick="fillBlank('kate2')" class="bg-gray-200 px-2 py-1 rounded hover:bg-pink-200 transition font-bold text-pink-600">___</button> sweater is very big and <button onclick="fillBlank('kate3')" class="bg-gray-200 px-2 py-1 rounded hover:bg-pink-200 transition font-bold text-pink-600">___</button>, and her trousers are old. Kate knows her clothes are <button onclick="fillBlank('kate4')" class="bg-gray-200 px-2 py-1 rounded hover:bg-pink-200 transition font-bold text-pink-600">___</button>, but that's not important because they're also very <button onclick="fillBlank('kate5')" class="bg-gray-200 px-2 py-1 rounded hover:bg-pink-200 transition font-bold text-pink-600">___</button>.</p>
+                    <div id="kate-answers" class="hidden mt-2 text-sm font-bold text-green-600">✅ Answers: casual, old, baggy, unfashionable, comfortable</div>
+                    <button onclick="document.getElementById('kate-answers').classList.toggle('hidden')" class="mt-3 bg-teal-500 text-white px-4 py-1 rounded-full text-sm hover:bg-teal-600 transition">Check Answers ✅</button>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-gray-100 p-5 rounded-2xl border-2 border-gray-300">
+                <h3 class="font-bold text-gray-700 text-lg">✏️ Now it's your turn!</h3>
+                <ol class="list-decimal list-inside space-y-2 text-gray-700 font-medium">
+                    <li><strong>Draw</strong> Zac and Kate in your notebook based on the descriptions.</li>
+                    <li><strong>Write</strong> 3 sentences about YOUR own style using the new adjectives.</li>
+                    <li><strong>Share</strong> with your partner – do you have similar taste?</li>
+                </ol>
+                <p class="text-sm text-gray-500 mt-2">📘 <strong>Book ref:</strong> Lesson 2, Activity 2 (Teacher's Book extension)</p>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. GRAMMAR – too / not … enough (GAMIFIED)                -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-md border-t-8 border-orange-500 card-pop">
+            <div class="teacher-note">
+                👩‍🏫 <strong>Teacher:</strong> “Grammar time! But don't worry – we'll play <strong>Spin & Solve</strong> and a Matching Game. No boring rules – just fun!”
+            </div>
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-4xl">🎡</span>
+                <h2 class="text-3xl text-orange-600">Grammar Arcade: too / not … enough</h2>
+            </div>
+
+            <!-- Quick Reference -->
+            <div class="bg-orange-50 p-4 rounded-xl border-2 border-orange-200 mb-6 flex flex-wrap gap-4 justify-center">
+                <span class="bg-red-100 text-red-700 font-bold px-4 py-2 rounded-full">⚠️ TOO + adjective <br><span class="text-sm font-normal">(e.g. <em>too small</em>)</span></span>
+                <span class="bg-green-100 text-green-700 font-bold px-4 py-2 rounded-full">✅ NOT + adjective + ENOUGH <br><span class="text-sm font-normal">(e.g. <em>not big enough</em>)</span></span>
+            </div>
+
+            <!-- Game 1: Spin & Solve -->
+            <div class="bg-orange-50 p-5 rounded-2xl border-2 border-orange-300 mb-8">
+                <h3 class="font-bold text-orange-800 text-xl">🎲 Spin & Solve</h3>
+                <p class="text-gray-600">Click the button to get a fashion problem. Say the correct sentence using <strong>too</strong> or <strong>not … enough</strong>!</p>
+                <button onclick="spinProblem()" class="mt-3 bg-orange-500 text-white font-bold px-6 py-3 rounded-full hover:bg-orange-600 shadow transition">🔄 Spin the Wheel</button>
+                <div id="problem-display" class="mt-4 p-6 bg-white rounded-xl shadow-inner text-2xl font-bold text-gray-800 min-h-[80px] flex items-center justify-center">Click spin!</div>
+                <div id="solution-display" class="mt-2 text-lg font-semibold text-green-600 min-h-[40px]"></div>
+                <button onclick="revealSolution()" class="mt-2 bg-gray-300 text-gray-700 px-4 py-1 rounded-full text-sm hover:bg-gray-400 transition">Show Solution 💡</button>
+            </div>
+
+            <!-- Game 2: Match the Problem -->
+            <div>
+                <h3 class="font-bold text-orange-800 text-xl mb-3">🧩 Match the Problem</h3>
+                <p class="text-gray-600 mb-3">Click a sentence (left) and then click the correct reason (right).</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-3">
+                        <div class="grammar-match bg-gray-100 p-3 rounded-xl border-2 border-gray-300 text-center font-bold" data-pair="1" onclick="selectMatch(this)">I can't wear these jeans.</div>
+                        <div class="grammar-match bg-gray-100 p-3 rounded-xl border-2 border-gray-300 text-center font-bold" data-pair="2" onclick="selectMatch(this)">She doesn't like that jacket.</div>
+                        <div class="grammar-match bg-gray-100 p-3 rounded-xl border-2 border-gray-300 text-center font-bold" data-pair="3" onclick="selectMatch(this)">He needs a bigger T-shirt.</div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="grammar-match bg-gray-100 p-3 rounded-xl border-2 border-gray-300 text-center" data-pair="2" onclick="selectMatch(this)">It's too plain.</div>
+                        <div class="grammar-match bg-gray-100 p-3 rounded-xl border-2 border-gray-300 text-center" data-pair="3" onclick="selectMatch(this)">It's not big enough.</div>
+                        <div class="grammar-match bg-gray-100 p-3 rounded-xl border-2 border-gray-300 text-center" data-pair="1" onclick="selectMatch(this)">They're too tight.</div>
+                    </div>
+                </div>
+                <div id="match-result" class="mt-4 text-center text-xl font-bold"></div>
+                <button onclick="resetMatch()" class="mt-2 bg-gray-400 text-white px-4 py-1 rounded-full text-sm hover:bg-gray-500 transition">Reset Match 🔄</button>
+            </div>
+
+            <p class="text-xs text-gray-400 mt-4">📘 <strong>Book ref:</strong> Lesson 3, Grammar table & Practice</p>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. WRAP-UP: FASHION RUNWAY (Silly & Fun)                  -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-md border-t-8 border-rose-500 card-pop">
+            <div class="teacher-note">
+                👩‍🏫 <strong>Teacher:</strong> “Time for the grand finale! We'll put on a <strong>Fashion Runway</strong>. I'll generate a random celebrity and a random clothing problem – you describe it using our new grammar. The funniest description wins!”
+            </div>
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-4xl">👠</span>
+                <h2 class="text-3xl text-rose-600">Wrap-up: Fashion Runway</h2>
+            </div>
+
+            <div class="runway-box text-center">
+                <div class="flex justify-center gap-8 items-center flex-wrap">
+                    <div>
+                        <p class="text-sm font-bold text-gray-500">CELEBRITY</p>
+                        <div id="celeb-display" class="celeb-emoji">🦸</div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-500">FASHION PROBLEM</p>
+                        <div id="fashion-problem" class="text-2xl font-bold text-gray-700 bg-white p-4 rounded-xl shadow">Click to generate</div>
+                    </div>
+                </div>
+                <button onclick="generateRunway()" class="mt-6 bg-rose-500 text-white font-bold px-8 py-4 rounded-full hover:bg-rose-600 shadow-lg transition text-xl">🎲 Runway Randomizer</button>
+                <div id="runway-challenge" class="mt-6 p-4 bg-white rounded-xl shadow-inner text-lg font-medium text-gray-700 min-h-[60px]"></div>
+            </div>
+
+            <div class="mt-6 bg-rose-50 p-4 rounded-xl border-2 border-rose-200">
+                <h4 class="font-bold text-rose-700">👯 How to play (in groups):</h4>
+                <ol class="list-decimal list-inside text-gray-700 space-y-1">
+                    <li>Click <strong>Runway Randomizer</strong> to get a celebrity + fashion problem.</li>
+                    <li>In your group, <strong>write 1 sentence</strong> on your mini-whiteboard (or paper) using <strong>too</strong> or <strong>not … enough</strong>.</li>
+                    <li>Hold up your answer! The teacher picks the most creative one for a point.</li>
+                    <li>Repeat 4–5 times. The group with the most points wins a prize!</li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-6xl mx-auto mt-12 text-center text-sm text-gray-400 border-t pt-6">
+        <p>Colombo Americano Cali – Unit 5: Favourite Fashions • Lesson 2</p>
+        <p class="mt-1">Face‑to‑face • A2+ • 2.5 hours</p>
+    </footer>
+
+    <script>
+        // --- Team Points (Warm-up) ---
+        let teamPoints = 0;
+        function revealMystery(id) {
+            document.getElementById('mystery-' + id).classList.remove('hidden');
+            teamPoints++;
+            document.getElementById('team-score').innerText = teamPoints;
+        }
+
+        // --- WOW! Quiz Reveal ---
+        function revealWow(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        // --- Zac & Kate Fill Blanks (silly animation) ---
+        function fillBlank(id) {
+            alert('💡 Write your guess in your notebook! Then click "Check Answers" to see the correct word.');
+        }
+
+        // --- Grammar: Spin & Solve ---
+        const problems = [
+            { problem: "Jeans are €150.", answer: "They're too expensive." },
+            { problem: "This jacket is size S, but I'm size L.", answer: "It's not big enough." },
+            { problem: "The sweater has no design at all.", answer: "It's too plain." },
+            { problem: "It's 35°C outside and I'm wearing a coat.", answer: "It's too warm / not cool enough." },
+            { problem: "These trousers are very wide.", answer: "They're too baggy." },
+            { problem: "She wants to go to a party but the dress is very simple.", answer: "It's not fashionable enough." },
+            { problem: "The shoes are a bit small for my feet.", answer: "They're not big enough / too small." }
+        ];
+        let currentProblem = null;
+        let solutionRevealed = false;
+
+        function spinProblem() {
+            const random = problems[Math.floor(Math.random() * problems.length)];
+            currentProblem = random;
+            solutionRevealed = false;
+            document.getElementById('problem-display').innerHTML = random.problem;
+            document.getElementById('solution-display').innerHTML = '';
+        }
+
+        function revealSolution() {
+            if (currentProblem) {
+                document.getElementById('solution-display').innerHTML = '💡 ' + currentProblem.answer;
+            }
+        }
+
+        // --- Grammar: Matching Game ---
+        let selectedLeft = null;
+        let selectedRight = null;
+        let matchedPairs = [];
+
+        function selectMatch(el) {
+            const pair = el.dataset.pair;
+            if (el.classList.contains('matched')) return;
+
+            // Determine if it's left or right column based on parent structure
+            const parent = el.parentElement;
+            const isLeft = parent.closest('.grid').children[0] === parent;
+
+            if (isLeft) {
+                // Clear previous left selection
+                document.querySelectorAll('.grammar-match.selected').forEach(e => e.classList.remove('selected'));
+                el.classList.add('selected');
+                selectedLeft = el;
+            } else {
+                // Clear previous right selection
+                document.querySelectorAll('.grammar-match.selected').forEach(e => e.classList.remove('selected'));
+                el.classList.add('selected');
+                selectedRight = el;
+            }
+
+            if (selectedLeft && selectedRight) {
+                if (selectedLeft.dataset.pair === selectedRight.dataset.pair) {
+                    // Match!
+                    selectedLeft.classList.remove('selected');
+                    selectedRight.classList.remove('selected');
+                    selectedLeft.classList.add('matched');
+                    selectedRight.classList.add('matched');
+                    document.getElementById('match-result').innerHTML = '✅ Correct match!';
+                    matchedPairs.push(selectedLeft.dataset.pair);
+                    if (matchedPairs.length === 3) {
+                        document.getElementById('match-result').innerHTML = '🎉 You matched all of them! Perfect!';
+                    }
+                } else {
+                    document.getElementById('match-result').innerHTML = '❌ Not a match. Try again!';
+                    selectedLeft.classList.remove('selected');
+                    selectedRight.classList.remove('selected');
+                }
+                selectedLeft = null;
+                selectedRight = null;
+            }
+        }
+
+        function resetMatch() {
+            document.querySelectorAll('.grammar-match').forEach(el => {
+                el.classList.remove('selected', 'matched');
+            });
+            matchedPairs = [];
+            document.getElementById('match-result').innerHTML = '';
+        }
+
+        // --- Wrap-up: Runway Randomizer ---
+        const celebrities = ['🦸', '👸', '🧙', '🐱', '🤖', '👽', '🦄', '🧛'];
+        const fashionIssues = [
+            'wearing a tiny hat',
+            'shoes 5 sizes too big',
+            'a very short tie',
+            'glasses with no lenses',
+            'a very long scarf',
+            'striped socks and spotted pants',
+            'a jacket that is way too tight',
+            'a baggy sweater with holes'
+        ];
+
+        function generateRunway() {
+            const celeb = celebrities[Math.floor(Math.random() * celebrities.length)];
+            const issue = fashionIssues[Math.floor(Math.random() * fashionIssues.length)];
+            document.getElementById('celeb-display').innerHTML = celeb;
+            document.getElementById('fashion-problem').innerHTML = issue;
+
+            // Create a challenge for the students
+            document.getElementById('runway-challenge').innerHTML =
+                `🧐 ${celeb} is ${issue}. <br> <span class="text-sm font-normal text-gray-500">Write 1 sentence with <strong>too</strong> or <strong>not ... enough</strong> about this outfit!</span>`;
+        }
+        // Initialize runway on load
+        generateRunway();
+    </script>
+</body>
+</html>
